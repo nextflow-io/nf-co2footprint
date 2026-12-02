@@ -26,7 +26,7 @@ a PR; it only stops the mistake of targeting `master` directly.
 ## Release
 - Follow [Nextflow's plugin guidelines](https://docs.seqera.io/nextflow/plugins/developing-plugins)
 - Follow the [Nextflow Gradle plugin guide](https://nextflow.io/docs/latest/guides/gradle-plugin.html#publishing-a-plugin)
-- Before releasing, bump the version everywhere it's hardcoded: `build.gradle`, `CITATION.cff` (`version` + `date-released`), `README.md` (citation block), and `CHANGELOG.md`
+- Before releasing, bump the version everywhere it's hardcoded: `build.gradle`, `CITATION.cff` (`version`, `date-released`; set `commit` to the release commit after tagging), `README.md` (citation block), and `CHANGELOG.md`
 - Make a release on GitHub with `<version>` as a tag and `v<version>` as release name
   (auto-posts to the nf-co2footprint Slack channel)
 - Check that the GitHub release triggered a new archive on [Zenodo](https://zenodo.org/) and that the DOI badge/citation in `README.md` still points to the correct DOI
@@ -58,3 +58,6 @@ Small changes can fail many snapshot comparisons — this is normal - adapting t
 3. Update the snapshot if the change was intended (dates/paths are often regex-replaced or excluded, so usually don't need updating)
 4. If a checksum is set, rerun after updating and set the new MD5 checksum
    - The test will tell you whether unexpected difference between old and new file were still found after you adjusted it.
+
+Run `make compareSnapshots` (from the repository root) as a shortcut for step 2: it iterates over all files in the `failed` directories, prints each pair of generated file and snapshot, and asks whether to open a diff for it. Updating the snapshot is still done by hand in the diff editor.
+The default diff command is `code --wait --diff`, which requires VSCode on your `PATH`; it can be changed at the first prompt, e.g. to `vimdiff`. The second prompt ("Delete the failed file") only removes the generated file in `build/`, never the snapshot in `src/testResources`.
