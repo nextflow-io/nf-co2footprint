@@ -28,7 +28,7 @@ Both modes accept the following arguments:
 The command line functionality utilizes Nextflow configs, like the regular plugin (see [parameters.md](./parameters.md)).
 It is recommended to set the output paths and a fixed carbon intensity value (`ci`) in the config.
 ```bash
-nextflow [--config <path/to/nextflow.config>] plugin nf-co2footprint:postRun [--tracePath <path_to_execution_trace.txt> | --provenancePath <path_to_provenance_file.json>] [--delimiter <delimiter>]
+nextflow [-config <path/to/nextflow.config>] plugin nf-co2footprint:postRun [--tracePath <path_to_execution_trace.txt> | --provenancePath <path_to_provenance_file.json>] [--delimiter <delimiter>]
 ```
 
 The config path is applied in the [standard Nextflow hierarchy](https://docs.seqera.io/nextflow/config/#configuration-files).

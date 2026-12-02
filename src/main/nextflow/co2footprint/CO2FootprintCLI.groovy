@@ -19,7 +19,7 @@ class CO2FootprintCLI {
     /**
      * Post run estimations of footprint from the CLI.
      *
-     * @param parsedArgs Parsed arguments as a map, expected keys: `tracePath` or `provenancePath` and optionally `config`
+     * @param parsedArgs Parsed arguments as a map, expected keys: `tracePath` or `provenancePath` and optionally `delimiter`
      * @param configMap A Nextflow config in {@link Map} form, optional
      * @return Exit code of the CLI execution, 0 if successful
      */
@@ -70,7 +70,7 @@ class CO2FootprintCLI {
     }
 
     /**
-     * Define an observer based on a config file if provided, otherwise with default values.
+     * Define an observer based on a plugin configuration.
      *
      * @param co2FootprintConfig CO2footprint plugin configuration
      * @return A CO2FootprintObserver instance with the given config or default values
@@ -84,20 +84,14 @@ class CO2FootprintCLI {
     }
 
     /**
-     * Define a CO2 footprint configuration if config file is provided.
+     * Define a CO2 footprint configuration from a Nextflow config map, or with default values if none is given.
      *
-     * @param config Run config as a Map, optional
-     * @return A CO2FootprintObserver instance with the given config or default values
+     * @param config Nextflow config as a Map, optional
+     * @return A CO2FootprintConfig instance with the given config or default values
      */
-    static CO2FootprintConfig defineConfig(Map config=null) {        
-        // Extract whole config from given map or path
-        ConfigObject configObject = null
-        if (config) {
-            configObject = config as ConfigObject
-        }
-
-        Map<String, Object> co2Config = configObject?.navigate('co2footprint') as Map ?: [:]
-        Map<String, Object> processConfig = configObject?.navigate('process') as Map ?: [:]
+    static CO2FootprintConfig defineConfig(Map config=null) {
+        Map<String, Object> co2Config = config?.get('co2footprint') as Map ?: [:]
+        Map<String, Object> processConfig = config?.get('process') as Map ?: [:]
 
         if (co2Config.containsKey('emApiKey') && !co2Config.get('emApiKey')) {
             log.warn(
