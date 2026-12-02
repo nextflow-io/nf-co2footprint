@@ -9,6 +9,7 @@
 - Expanded metadata in CITATION.cff
 - Adapted to plugin API changes in Nextflow 26.10.X
 - Pinned GitHub Actions to commit SHAs in CI workflows
+- Added `base-branch-guard` check so `master` only accepts PRs from `dev`
 
 # 1.4.1
 ## Features:
