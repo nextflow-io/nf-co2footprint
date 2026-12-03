@@ -59,13 +59,12 @@ jobs:
           path: |
             **/build/resources/test/**/failed
 
-      # escape: image is a floating :latest tag, this SHA only pins action.yml metadata
       - name: Summarize tests results
         if: always()
         uses: jeantessier/test-summary-action@f20da2d50ba17d6711664c4e720ae70b30ade6c2 # v1.0.12
 
       - name: Fail if Gradle check failed
         if: ${{ steps.gradle.outputs.exit_code }}
-        run: |-
+        run: |
           echo "Gradle check failed with exit code `${{ steps.gradle.outputs.exit_code }}`. See GitHub Artifacts for a comprehensive report."
           exit ${{ steps.gradle.outputs.exit_code }}

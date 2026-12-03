@@ -2,10 +2,14 @@
 ## Features:
 
 ## Bug Fixes:
+- Realtime entry disappearing from trace file on 0ms time
 
 ## Misc:
 - Removed outdated "Unix time" descriptor in provenance file
-- Moved from versioned to fixed SHA actions and fixed mkdocs resolution
+- Expanded metadata in CITATION.cff
+- Adapted to plugin API changes in Nextflow 26.10.X
+- Pinned GitHub Actions to commit SHAs in CI workflows
+- Added `base-branch-guard` check so `master` only accepts PRs from `dev`
 
 # 1.4.1
 ## Features:
@@ -23,6 +27,7 @@
 - Improved file checks by automating some exclusions and replacements through regexes
 - Added maintenance manual
 - Updated demo pipeline integration test
+- Improved automation for snapshot comparison
 
 # 1.4.0
 ## Bug Fixes:
