@@ -36,15 +36,19 @@ class CO2FootprintConfigTest extends Specification {
         CO2FootprintConfig config = new CO2FootprintConfig(input, tdp, ci, [:])
 
         then:
-        keys.each({String property ->
-            config.getProperty(property) == input.get(property)
-        }).every()
+        expected.every { String property, Object value -> config.getProperty(property) == value }
 
         where:
-        input                                               || keys
-        ['ci': 100.0] as ConcurrentHashMap                  || ['ci']
-        ['location': 'DE', 'pue': 2.0] as ConcurrentHashMap || ['location', 'pue']
+        input                                               || expected
+        ['location': 'DE', 'pue': 2.0] as ConcurrentHashMap || ['location': 'DE', 'pue': 2.0]
+    }
 
+    def 'test configured carbon intensity' () {
+        when:
+        CO2FootprintConfig config = new CO2FootprintConfig(['ci': 100.0], tdp, ci, [:])
+
+        then:
+        config.ci.value == 100.0
     }
 
     def 'fallback value should change after configuring valid machine type' () {
@@ -52,21 +56,19 @@ class CO2FootprintConfigTest extends Specification {
         CO2FootprintConfig config = new CO2FootprintConfig(pluginConfig, tdp, ci, processConfig)
 
         then:
-        keys.each({String property ->
-            config.getProperty(property) == pluginConfig.get(property)
-        }).every()
-        tdp.fallbackModel == "default ${config.machineType}"
+        config.machineType == machineType
+        tdp.fallbackModel == "default ${machineType}"
         config.pue == pue
 
         where:
-        pluginConfig                            || processConfig                || keys                     || pue
-        ['machineType': 'compute cluster']      || [:]                          || ['machineType']          || 1.67
-        ['machineType': 'local']                || [:]                          || ['machineType']          || 1.0
-        [:]                                     || ['executor': 'local']        || ['machineType']          || 1.0
-        [:]                                     || ['executor': 'awsbatch']     || ['machineType']          || 1.15
-        [:]                                     || ['executor': 'azurebatch']   || ['machineType']          || 1.18
-        ['machineType': 'local', 'pue': 2.0]    || [:]                          || ['machineType', 'pue']   || 2.0
-        ['pue': 2.0]                            || ['executor': 'awsbatch']     || ['machineType', 'pue']   || 2.0
+        pluginConfig                            || processConfig                || machineType          || pue
+        ['machineType': 'compute cluster']      || [:]                          || 'compute cluster'    || 1.67
+        ['machineType': 'local']                || [:]                          || 'local'              || 1.0
+        [:]                                     || ['executor': 'local']        || 'local'              || 1.0
+        [:]                                     || ['executor': 'awsbatch']     || 'cloud'              || 1.15
+        [:]                                     || ['executor': 'azurebatch']   || 'cloud'              || 1.18
+        ['machineType': 'local', 'pue': 2.0]    || [:]                          || 'local'              || 2.0
+        ['pue': 2.0]                            || ['executor': 'awsbatch']     || 'cloud'              || 2.0
     }
 
     def 'test dynamic ci computation with GLOBAL fallback'() {
