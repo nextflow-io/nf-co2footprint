@@ -18,10 +18,10 @@ class AWSRegionsDataMatrixTests extends Specification {
 
         then:
         if (regionDataMatrix) {
-            regionDataMatrix.getZoneId() == expectedZoneId
+            assert regionDataMatrix.getZoneId() == expectedZoneId
         }
         else {
-            expectedZoneId == null
+            assert expectedZoneId == null
         }
 
         where:

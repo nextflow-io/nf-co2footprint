@@ -17,11 +17,11 @@ class MachineTypeDataMatrixTests extends Specification {
 
         then:
         if (executorDataMatrix) {
-            executorDataMatrix.getMachineType() == expectedMachineType
-            executorDataMatrix.getPUE() == expectedPUE
+            assert executorDataMatrix.getMachineType() == expectedMachineType
+            assert executorDataMatrix.getPUE() == expectedPUE
         }
         else {
-            expectedPUE == null && expectedMachineType == null
+            assert expectedPUE == null && expectedMachineType == null
         }
 
         where:

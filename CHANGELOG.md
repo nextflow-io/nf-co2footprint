@@ -5,6 +5,7 @@
 - Realtime entry disappearing from trace file on 0ms time
 
 ## Misc:
+- Tests of the configuration, machine types and AWS regions now assert conditions that were never checked
 - Removed outdated "Unix time" descriptor in provenance file
 - Expanded metadata in CITATION.cff
 - Adapted to plugin API changes in Nextflow 26.10.X
